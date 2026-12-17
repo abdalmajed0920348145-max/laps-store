@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لابس - قرطاسية</title>
+<style>
+  body { font-family: Tahoma, Arial, sans-serif; background: #f5efe6; color: #3b2f25; margin: 0; padding: 16px; }
+  h1 { text-align: center; color: #5a4332; }
+  .item { background: #fffaf2; border-radius: 12px; padding: 12px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+  .item span { font-size: 18px; }
+  .qty { display: flex; align-items: center; gap: 10px; }
+  .qty button { width: 36px; height: 36px; border: none; border-radius: 50%; background: #8b6b4a; color: white; font-size: 20px; }
+  .send { display: block; width: 100%; padding: 14px; margin-top: 20px; border: none; border-radius: 12px; background: #4f7a4a; color: white; font-size: 18px; }
+  input { width: 100%; padding: 12px; border: 1px solid #c9b79c; border-radius: 10px; font-size: 16px; box-sizing: border-box; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>لابس للقرطاسية</h1>
+<div id="list"></div>
+<input id="name" placeholder="اسمك">
+<button class="send" onclick="sendOrder()">أرسل الطلب على واتساب</button>
+
+<script>
+  // غيّر الرقم هنا إلى رقم واتساب المحل، مع رمز الدولة وبدون صفر أو علامة +
+  var PHONE = "218910000000";
+
+  // عدّل هذه القائمة حسب منتجات المحل
+  var items = ["قلم حبر", "قلم رصاص", "دفتر", "ممحاة", "مسطرة", "أقلام تلوين"];
+  var qty = {};
+
+  var list = document.getElementById("list");
+  items.forEach(function (n) {
+    qty[n] = 0;
+    var div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = '<span>' + n + '</span><div class="qty"><button onclick="change(\'' + n + '\', 1)">+</button><b id="q-' + n + '">0</b><button onclick="change(\'' + n + '\', -1)">-</button></div>';
+    list.appendChild(div);
+  });
+
+  function change(n, d) {
+    qty[n] = Math.max(0, qty[n] + d);
+    document.getElementById("q-" + n).textContent = qty[n];
+  }
+
+  function sendOrder() {
+    var lines = [];
+    items.forEach(function (n) { if (qty[n] > 0) lines.push(n + ": " + qty[n]); });
+    if (lines.length === 0) { alert("اختر منتجاً واحداً على الأقل"); return; }
+    var name = document.getElementById("name").value;
+    var msg = "طلب جديد من " + name + "\n" + lines.join("\n");
+    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg));
+  }
+</script>
+</body>
+</html>
